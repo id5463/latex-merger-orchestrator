@@ -1,0 +1,97 @@
+\documentclass[12pt,a4paper]{article}
+
+% --- XeLaTeX 核心配置 ---
+\usepackage{fontspec}
+\usepackage[russian]{babel}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+% --- 字体设置 ---
+\setmainfont{FreeSerif}   
+\setsansfont{FreeSans}
+\setmonofont{FreeMono}
+
+% --- 页面设置 ---
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+
+% --- 超链接设置 ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+% --- 修改参考文献标签格式为 "1." ---
+\makeatletter
+\renewcommand{\@biblabel}[1]{#1.}
+\makeatother
+
+% --- 文档开始 ---
+\begin{document}
+
+\section{Таблица основных показателей}
+
+\begin{table}[h!]
+\centering
+\caption{Ключевые показатели уровня жизни населения в 2025 году}
+\label{tab:indicators}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{p{4.8cm}p{3.3cm}p{3.3cm}p{2.8cm}}
+\toprule
+\textbf{№ и наименование показателя} & \textbf{Российская Федерация (РФ)} & \textbf{Дальневосточный федеральный округ (ДФО)} & \textbf{№ формы отчётности} \\
+\midrule
+7. Среднедушевые денежные доходы в месяц (руб.) & 74\,845\textsuperscript{1} & 79\,092\textsuperscript{2} & № 1-доходы \\
+\addlinespace
+8. Средняя месячная номинальная начисленная заработная плата (руб.) & 100\,360\textsuperscript{1} & 112\,224\textsuperscript{2} & № П-4 \\
+\addlinespace
+9. Средний размер пенсии (на 01.01.2025) & 23\,175{,}17\textsuperscript{3} & 23\,720 (справочно)\textsuperscript{3} & № 94 (ПЕНСИИ) \\
+\addlinespace
+10. Среднедушевые потребительские расходы в месяц (руб.) & 40\,400\textsuperscript{5} & 42\,900 (расчётное)\textsuperscript{2} & № 1-ВХ / 1-бюджет \\
+\addlinespace
+11. Валовой региональный продукт (ВРП, млн руб.) & 213\,515\,800\,*\textsuperscript{1} & $\sim$13\,500\,000\textsuperscript{2} & № 1-ВРП \\
+\addlinespace
+12. ВРП на душу населения (руб.) & $\sim$1\,461\,000\textsuperscript{7} & 1\,784\,000\textsuperscript{7} & Расчётный показатель \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{minipage}{\textwidth}
+\small
+\textit{* Примечание: На федеральном уровне РФ обычно используется показатель ВВП.}
+\end{minipage}
+
+\vspace{1cm}
+
+\section{Список использованных источников}
+
+\begin{thebibliography}{99}
+    \bibitem{src1} Федеральная служба государственной статистики. \textit{Социально-экономическое положение России : Доклад — 2025}. — Москва : Росстат, 2025. — № 12. — 450 с. \\
+    \url{https://rosstat.gov.ru/storage/mediabank/osn-12-2025.pdf}
+    
+    \bibitem{src2} Федеральная служба государственной статистики. \textit{Социально-экономическое положение Дальневосточного федерального округа в 2025 году : Бюллетень}. — Хабаровск : Дальстат, 2025. — 82 с. \\
+    \url{https://vostokgosplan.ru/wp-content/uploads/rezultaty-sjer-dv-2024-1501-1124.pdf}
+    
+    \bibitem{src3} Социальный фонд России. \textit{Основные показатели пенсионного обеспечения в Российской Федерации на 1 января 2025 года : Статистический отчет}. — Москва : СФР, 2025. — 45 с. \\
+    \url{https://rosstat.gov.ru/storage/mediabank/dalnevost_fo_2k-2025.pdf}
+    
+    \bibitem{src4} Территориальный орган Федеральной службы государственной статистики по Амурской области. \textit{О социально-экономическом положении Амурской области в 2025 году : Доклад}. — Благовещенск : Амурстат, 2026. — 132 с. \\
+    \url{https://18.rosstat.gov.ru/storage/mediabank/Новости_3 кв. 2025 г..pdf}
+    
+    \bibitem{src5} Лаборатория СберИндекс. \textit{Потребительская активность и расходы населения в 2025 году : Аналитический обзор}. — Москва : ПАО Сбербанк, 2025. — 24 с.
+    
+    \bibitem{src6} Федеральная служба государственной статистики. \textit{Доходы, расходы и потребление домашних хозяйств в 2025 году : Статистический сборник}. — Москва : Росстат, 2025. — 210 с. \\
+    \url{https://82.rosstat.gov.ru/storage/mediabank/Динамика денежных доходов населения(5).pdf}
+    
+    \bibitem{src7} Министерство экономического развития Российской Федерации. \textit{Прогноз социально-экономического развития Российской Федерации на 2025 год и на плановый период 2026 и 2027 годов}. — Москва : Минэкономразвития, 2024. — 120 с. \\
+    \url{https://econ.lenobl.ru/media/uploads/userfiles/2024/10/11/Прогноз_России_25-27_целиком.pdf}
+    
+    \bibitem{url7} \textit{Реальные зарплаты в РФ за 2025 год увеличились на 4,4\%} — Финансы Mail. \\
+    \url{https://finance.mail.ru/article/realnyie-zarplatyi-v-rf-za-2025-god-uvelichilis-na-44-69200385/}
+\end{thebibliography}
+
+\end{document}

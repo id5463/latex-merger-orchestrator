@@ -1,0 +1,92 @@
+\documentclass[12pt,a4paper]{article}
+
+% --- XeLaTeX 核心配置 ---
+\usepackage{fontspec}
+\usepackage[russian]{babel}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+% --- 字体设置 ---
+\setmainfont{FreeSerif}   
+\setsansfont{FreeSans}
+\setmonofont{FreeMono}
+
+% --- 页面设置 ---
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+
+% --- 超链接设置 ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+% --- 修改参考文献标签格式为 "1." ---
+\makeatletter
+\renewcommand{\@biblabel}[1]{#1.}
+\makeatother
+
+% --- 文档开始 ---
+\begin{document}
+
+\section{Таблица основных экономических и производственных показателей}
+
+\begin{table}[h!]
+\centering
+\caption{Сводная таблица основных показателей за 2025 год}
+\label{tab:indicators}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{p{4.8cm}p{3.3cm}p{3.3cm}p{2.8cm}}
+\toprule
+\textbf{№ и наименование показателя} & \textbf{Российская Федерация (РФ)} & \textbf{Дальневосточный федеральный округ (ДФО)} & \textbf{Форма отчётности и источник} \\
+\midrule
+13. Инвестиции в основной капитал, млн руб. & 26\,345\,600 (за янв-сент 2025 г., 100,5\% к 2024 г.)\textsuperscript{6} & 87,7\% краткосрочных вложений (итог формируется)\textsuperscript{6} & № П-2 (инвест)\textsuperscript{2} \\
+\addlinespace
+14. Объем отгруженных товаров: добыча полезных ископаемых, млн руб. & 30\,473\,000 (за 2025 г., 90,5\% к 2024 г.)\textsuperscript{6} & 1\,379\,300 (Саха); 827\,400 (Сахалин); 466\,400 (Забайкалье)\textsuperscript{9} & № П-1\textsuperscript{6} \\
+\addlinespace
+15. Объем отгруженных товаров: обрабатывающие производства, млн руб. & Индекс 104,5\% к 2024 г. (абсолютный показатель формируется)\textsuperscript{6} & 714\,600 (Хабаровск); 412\,700 (Магадан); 376\,500 (Саха)\textsuperscript{9} & № П-1\textsuperscript{6} \\
+\addlinespace
+16. Число организаций (на конец года) & Итоговые данные в Статистическом регистре (годовой сборник)\textsuperscript{6} & Данные консолидируются в терр. органах Росстата\textsuperscript{1} & № 1-предприятие\textsuperscript{6} \\
+\addlinespace
+17. Сальдированный финансовый результат, млн руб. & Сводные данные за 2025 год в стадии агрегирования\textsuperscript{6} & Данные по федеральному округу консолидируются\textsuperscript{1} & № П-3\textsuperscript{6} \\
+\addlinespace
+18. Удельный вес убыточных организаций (\%) & 27,1\% (по итогам 2025 г.)\textsuperscript{11} & Сводные данные по макрорегиону в стадии агрегирования\textsuperscript{1} & № П-3\textsuperscript{6} \\
+\addlinespace
+19. Индексы промышленного производства (\% к пред. году) & 101,3\% (декабрь 2025 к декабрю 2024 составил 103,7\%)\textsuperscript{6} & 108,6\% (Приморский край)\textsuperscript{12}; 107,9\% (Бурятия)\textsuperscript{13} & № П-1\textsuperscript{6} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{1cm}
+
+\section{Список использованных источников}
+
+\begin{thebibliography}{99}
+    \bibitem{1} Росстат. \textit{Социально-экономическое положение Дальневосточного федерального округа в 2025 году : Бюллетень}. \\
+    \url{https://rosstat.gov.ru/storage/mediabank/dalnevost_fo_2k-2025.pdf}
+
+    \bibitem{2} Росстат. \textit{О порядке заполнения и предоставления отчетов по форме № П-2 (инвест) (годовая) «Сведения об инвестиционной деятельности»}. \\
+    \url{https://72.rosstat.gov.ru/storage/mediabank/п-2_инвест_2025.pdf}
+
+    \bibitem{6} Федеральная служба государственной статистики. \textit{Социально-экономическое положение России : Доклад — 2025}. — Москва : Росстат, 2025. — 450 с. \\
+    \url{https://rosstat.gov.ru/storage/mediabank/osn-12-2025.pdf}
+
+    \bibitem{9} Территориальный орган Федеральной службы государственной статистики по Республике Саха (Якутия). \textit{Социально-экономическое положение : Бюллетень}. — Якутск, 2025. \\
+    \url{https://yakutsk.mid.ru/ru/press-centre/news/yakutiya_zanyala_pervoe_mesto_v_dfo_po_dobyche_poleznykh_iskopaemykh/}
+
+    \bibitem{11} Financial One. \textit{Доля убыточных организаций в РФ за 2025 г. выросла до 27,1\%}. \\
+    \url{https://fomag.ru/news-streem/dolya-ubytochnykh-organizatsiy-v-rf-za-2025-g-vyrosla-do-27-1-rosstat/}
+
+    \bibitem{12} EastRussia. \textit{Индекс промышленного производства в Приморье увеличился на 8\%}. \\
+    \url{https://www.eastrussia.ru/news/indeks-promyshlennogo-proizvodstva-v-primore-uvelichilsya-na-8/}
+
+    \bibitem{13} Правительство Республики Бурятия. \textit{Основные тенденции социально-экономического развития Республики Бурятия за январь-сентябрь 2025 года}. \\
+    \url{https://egov-buryatia.ru/minec/files/Материал_за_сентябрь_2025.pdf}
+\end{thebibliography}
+
+\end{document}

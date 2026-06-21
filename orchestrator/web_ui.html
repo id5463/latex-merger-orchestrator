@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orchestrator</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font:14px/1.5 system-ui,monospace;background:#111;color:#ddd;display:flex;height:100vh}
+#sidebar{width:260px;background:#1a1a2e;padding:16px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
+#sidebar h2{color:#7c8aff;font-size:16px;margin-bottom:4px}
+#sidebar label{font-size:11px;color:#888;text-transform:uppercase;margin-top:4px}
+#sidebar input,#sidebar select{width:100%;padding:8px;background:#16213e;border:1px solid #2a2a4a;border-radius:4px;color:#ddd;font-size:13px}
+#sidebar input:focus,#sidebar select:focus{outline:none;border-color:#7c8aff}
+#chat{flex:1;display:flex;flex-direction:column}
+#messages{flex:1;overflow-y:auto;padding:16px}
+.msg{margin-bottom:12px;max-width:90%}
+.msg.user{align-self:flex-end}
+.msg .role{font-size:11px;color:#888;margin-bottom:2px}
+.msg .content{background:#1e1e3a;padding:10px 14px;border-radius:6px;white-space:pre-wrap;word-break:break-word}
+.msg.user .content{background:#2a2a5a}
+.msg.assistant .content{background:#1a2e1a}
+.msg.error .content{background:#3a1a1a;color:#f88}
+#input-area{display:flex;padding:12px;gap:8px;border-top:1px solid #2a2a4a}
+#input-area textarea{flex:1;padding:10px;background:#16213e;border:1px solid #2a2a4a;border-radius:4px;color:#ddd;font-size:13px;resize:none;min-height:40px;max-height:120px;font-family:inherit}
+#input-area textarea:focus{outline:none;border-color:#7c8aff}
+#input-area button{padding:10px 20px;background:#7c8aff;color:#fff;border:none;border-radius:4px;cursor:pointer;font-weight:bold;font-size:13px}
+#input-area button:hover{background:#5b6ae8}
+#input-area button:disabled{opacity:0.5;cursor:not-allowed}
+.sessions-list{max-height:200px;overflow-y:auto}
+.sessions-list div{padding:6px 8px;cursor:pointer;border-radius:3px;font-size:12px;display:flex;justify-content:space-between}
+.sessions-list div:hover{background:#2a2a5a}
+.sessions-list div.active{background:#7c8aff;color:#fff}
+.sessions-list .del{color:#f66;cursor:pointer;font-weight:bold}
+.btn-row{display:flex;gap:8px}
+.btn-row button{flex:1;padding:6px;background:#2a2a4a;color:#ddd;border:none;border-radius:3px;cursor:pointer;font-size:12px}
+.btn-row button:hover{background:#3a3a6a}
+</style>
+</head>
+<body>
+
+<div id="sidebar">
+  <h2>⚡ Orchestrator</h2>
+  <label>Provider</label>
+  <input id="provider" value="default" placeholder="default">
+  <label>API Key</label>
+  <input id="api_key" type="password" placeholder="sk-...">
+  <label>Base URL</label>
+  <input id="base_url" placeholder="https://api.openai.com/v1">
+  <label>Model</label>
+  <input id="model" value="gpt-4o-mini" placeholder="gpt-4o-mini">
+  <label>Session</label>
+  <input id="session_name" placeholder="默认无记忆" list="session-datalist">
+  <datalist id="session-datalist"></datalist>
+  <div class="sessions-list" id="sessions_list"></div>
+  <div class="btn-row">
+    <button onclick="newSession()">+ 新建</button>
+    <button onclick="refreshSessions()">↻ 刷新</button>
+  </div>
+</div>
+
+<div id="chat">
+  <div id="messages">
+    <div class="msg assistant"><div class="content">输入任务提示词，按 Enter 发送。<br>左侧设置 Provider / API Key / Model。<br>密钥会自动保存。</div></div>
+  </div>
+  <div id="input-area">
+    <textarea id="prompt" placeholder="输入任务..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();send()}"></textarea>
+    <button id="send_btn" onclick="send()">发送</button>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+async function api(method, path, body){
+  const opts={method,headers:{'Content-Type':'application/json'}};
+  if(body)opts.body=JSON.stringify(body);
+  const r=await fetch(path,opts);
+  if(!r.ok)throw new Error(await r.text());
+  return r.json();
+}
+
+function addMsg(role,content,error){
+  const div=document.createElement('div');
+  div.className='msg '+role+(error?' error':'');
+  const d=role==='user'?'你':role==='error'?'错误':'Agent';
+  div.innerHTML=`<div class="role">${d}</div><div class="content">${content}</div>`;
+  $('messages').appendChild(div);
+  $('messages').scrollTop=$('messages').scrollHeight;
+}
+
+async function send(){
+  const prompt=$('prompt').value.trim();
+  if(!prompt)return;
+  addMsg('user',prompt);
+  $('prompt').value='';
+  $('send_btn').disabled=true;
+
+  try{
+    const r=await api('POST','/api/run',{
+      prompt,
+      provider:$('provider').value,
+      api_key:$('api_key').value,
+      base_url:$('base_url').value,
+      model:$('model').value,
+      session:$('session_name').value,
+    });
+    if(r.error)addMsg('error',r.error,true);
+    else if(r.outputs)addMsg('assistant',r.outputs.map(o=>typeof o==='string'?o:JSON.stringify(o,null,2)).join('\n\n'));
+    else addMsg('assistant',JSON.stringify(r,null,2));
+  }catch(e){
+    addMsg('error',String(e),true);
+  }
+  $('send_btn').disabled=false;
+  refreshSessions();
+}
+
+function newSession(){
+  const n='session_'+(Date.now()%100000);
+  $('session_name').value=n;
+  $('messages').innerHTML='';
+}
+
+async function refreshSessions(){
+  const list=await api('GET','/api/sessions');
+  $('sessions_list').innerHTML=list.map(s=>
+    `<div class="${$('session_name').value===s.name?'active':''}" onclick="$('session_name').value='${s.name}';refreshSessions();loadHistory()">
+      <span>${s.name} (${s.turns}轮)</span>
+      <span class="del" onclick="event.stopPropagation();delSession('${s.name}')">✕</span>
+    </div>`
+  ).join('');
+  $('session-datalist').innerHTML=list.map(s=>`<option value="${s.name}">`).join('');
+}
+
+async function loadHistory(){
+  const n=$('session_name').value;
+  if(!n){$('messages').innerHTML='';return}
+  try{
+    const h=await api('GET','/api/history/'+n);
+    $('messages').innerHTML='';
+    for(const m of h)addMsg(m.role,m.content);
+  }catch(e){}
+}
+
+async function delSession(name){
+  if(!confirm('删除会话 '+name+'?'))return;
+  await api('DELETE','/api/sessions/'+name);
+  if($('session_name').value===name)$('session_name').value='';
+  refreshSessions();
+}
+
+refreshSessions();
+</script>
+</body>
+</html>

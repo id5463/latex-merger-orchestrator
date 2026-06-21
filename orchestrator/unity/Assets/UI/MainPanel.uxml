@@ -1,0 +1,28 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" engine="UnityEngine.UIElements">
+  <ui:VisualElement name="root">
+    <!-- Sidebar -->
+    <ui:VisualElement name="sidebar">
+      <ui:Label name="title" text="⚡ Orchestrator" />
+      <ui:Label text="Provider" class="field-label" />
+      <ui:TextField name="provider" value="default" />
+      <ui:Label text="API Key" class="field-label" />
+      <ui:TextField name="api_key" value="" is-password="true" />
+      <ui:Label text="Base URL" class="field-label" />
+      <ui:TextField name="base_url" value="https://api.openai.com/v1" />
+      <ui:Label text="Model" class="field-label" />
+      <ui:TextField name="model" value="gpt-4o-mini" />
+      <ui:Label text="Session" class="field-label" />
+      <ui:TextField name="session" value="" />
+      <ui:ScrollView name="sessions-list" style="flex-grow:1; height:150px; background-color:rgb(10,10,20); border-radius:4px; margin-top:4px;" />
+    </ui:VisualElement>
+
+    <!-- Chat Area -->
+    <ui:VisualElement name="chat-area">
+      <ui:ScrollView name="messages" style="flex-grow:1; padding:12px;" />
+      <ui:VisualElement name="input-area">
+        <ui:TextField name="prompt" value="" multiline="true" style="flex-grow:1; margin-right:8px;" />
+        <ui:Button name="send-btn" text="发送" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

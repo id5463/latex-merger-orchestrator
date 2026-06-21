@@ -1,0 +1,26 @@
+[project]
+name = "orchestrator"
+version = "0.1.0"
+description = "Multi-agent orchestration system with parallel execution and traceability"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.80",
+    "pydantic>=2.10",
+    "typer>=0.15",
+    "rich>=13.0",
+    "aiosqlite>=0.22",
+    "tiktoken>=0.8",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+qdrant = ["qdrant-client>=1.13"]
+cache = ["qdrant-client>=1.13"]
+all = ["qdrant-client>=1.13"]
+
+[project.scripts]
+orchestrator = "cli:app"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

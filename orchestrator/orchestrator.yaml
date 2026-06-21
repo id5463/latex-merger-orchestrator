@@ -1,0 +1,7 @@
+model:
+  provider: default
+  name: gpt-4o-mini
+
+max_retries: 3
+skills_dirs:
+  - ./skills

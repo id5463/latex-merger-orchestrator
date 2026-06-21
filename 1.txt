@@ -1,0 +1,87 @@
+\documentclass[12pt,a4paper]{article}
+
+% --- XeLaTeX 核心配置 ---
+\usepackage{fontspec}
+\usepackage[russian]{babel}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+% --- 字体设置 ---
+\setmainfont{FreeSerif}   
+\setsansfont{FreeSans}
+\setmonofont{FreeMono}
+
+% --- 页面设置 ---
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+
+% --- 超链接设置 ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+% --- 修改参考文献标签格式为 "1." ---
+\makeatletter
+\renewcommand{\@biblabel}[1]{#1.}
+\makeatother
+
+% --- 文档开始 ---
+\begin{document}
+
+\section{Таблица базовых демографических и макроэкономических показателей}
+
+\begin{table}[h!]
+\centering
+\caption{Основные демографические показатели и данные рынка труда за 2025 год}
+\label{tab:demographics}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{p{4.8cm}p{3.3cm}p{3.3cm}p{2.8cm}}
+\toprule
+\textbf{№ и наименование показателя} & \textbf{Российская Федерация (РФ)} & \textbf{Дальневосточный федеральный округ (ДФО)} & \textbf{Форма отчётности} \\
+\midrule
+1. Площадь территории, тыс. кв. км & 17\,125{,}4\textsuperscript{3} & Баланс земель\textsuperscript{4} & № 22-1 / Баланс \\
+\addlinespace
+2. Численность населения, тыс. человек & См. бюллетень Росстата\textsuperscript{5} & См. бюллетень Росстата\textsuperscript{5} & № 1-ЕД \\
+\addlinespace
+3. Плотность населения, чел. на кв. км & Расчётный показатель\textsuperscript{5} & Расчётный показатель\textsuperscript{5} & Расчётный показатель \\
+\addlinespace
+4. Среднегодовая численность занятых, тыс. человек & 74\,400{,}0\textsuperscript{6} & Данные консолидируются\textsuperscript{1} & № 1-Т \\
+\addlinespace
+5. Численность зарегистрированных безработных, тыс. чел. & 300{,}0\textsuperscript{7} & 17{,}4\textsuperscript{4} & № 1-Т (безработица) \\
+\addlinespace
+6. Уровень безработицы, \% & 2{,}2\textsuperscript{8} & 2{,}3\textsuperscript{4} & ОБС \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{1cm}
+
+\section{Список использованных источников}
+
+\begin{thebibliography}{99}
+    \bibitem{1} Федеральная служба государственной статистики. \textit{Оценка численности постоянного населения на 1 января 2025 г. и в среднем за 2024 г. и компоненты ее изменения : Официальный статистический отчет}. — Москва : Росстат, 2025. \\
+    \url{https://rosstat.gov.ru/folder/12781}
+
+    \bibitem{2} Правительство Российской Федерации. \textit{Распоряжение Правительства Российской Федерации (с оценкой территориального охвата цифровым вещанием)}. — Система ГАРАНТ. \\
+    \url{https://www.garant.ru/products/ipo/prime/doc/71547360/}
+
+    \bibitem{3} Федеральная служба государственной статистики. \textit{Численность постоянного населения Российской Федерации по муниципальным образованиям на 1 января 2025 года : Бюллетень}. — Москва : Росстат, 2025. \\
+    \url{https://rosstat.gov.ru/folder/12781}
+
+    \bibitem{4} Министерство экономического развития Российской Федерации. \textit{Прогноз социально-экономического развития Российской Федерации на 2025 год и на плановый период 2026 и 2027 годов : Доклад}. — Москва : Минэкономразвития, 2024. \\
+    \url{https://econ.lenobl.ru/media/uploads/userfiles/2024/10/11/Прогноз_России_25-27_целиком.pdf}
+
+    \bibitem{5} Федеральная служба государственной статистики. \textit{Социально-экономическое положение России : Доклад — 12-2025}. — Москва : Росстат, 2025. \\
+    \url{https://rosstat.gov.ru/storage/mediabank/osn-12-2025.pdf}
+
+    \bibitem{6} Федеральная служба государственной статистики. \textit{Социально-экономическое положение Дальневосточного федерального округа в 2025 году : Бюллетень (3 квартал)}. — Хабаровск : Дальстат, 2025. \\
+    \url{https://rosstat.gov.ru/storage/mediabank/dalnevost_fo_3k-2025.pdf}
+\end{thebibliography}
+
+\end{document}
